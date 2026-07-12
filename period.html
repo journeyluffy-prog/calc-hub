@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Period & Ovulation Calculator - CalcHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        .result-card h4 {
+            color: #6b7280;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .result-card .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6366f1;
+        }
+        .result-card.pink .value { color: #ec4899; }
+        .result-card.purple .value { color: #8b5cf6; }
+        .result-card.blue .value { color: #3b82f6; }
+        .info-box {
+            background: #fdf4ff;
+            border: 1px solid #f0abfc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #6b21a8;
+        }
+        .info-box h4 {
+            margin-bottom: 0.5rem;
+            color: #7e22ce;
+        }
+        .ad-space {
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(255,255,255,0.15);
+            border-radius: 12px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>CalcHub</h1>
+                <p>Free Online Calculators</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mortgage.html">Mortgage</a></li>
+                <li><a href="loan.html">Loan</a></li>
+                <li><a href="interest.html">Interest</a></li>
+                <li><a href="bmi.html">BMI</a></li>
+                <li><a href="calories.html">Calories</a></li>
+                <li><a href="period.html" class="active">Period</a></li>
+                <li><a href="converter.html">Converter</a></li>
+                <li><a href="currency.html">Currency</a></li>
+                <li><a href="crypto.html">Crypto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="ad-space">Advertisement Space - 728x90</div>
+
+        <div class="calculator-container" style="max-width: 550px;">
+            <h2>Period & Ovulation Calculator</h2>
+            <div class="calculator">
+                <div class="form-group">
+                    <label for="last-period">First Day of Last Period</label>
+                    <input type="date" id="last-period">
+                </div>
+
+                <div class="form-group">
+                    <label for="cycle-length">Average Cycle Length (days)</label>
+                    <input type="number" id="cycle-length" placeholder="e.g. 28" value="28" min="20" max="45">
+                </div>
+
+                <div class="form-group">
+                    <label for="period-length">Average Period Length (days)</label>
+                    <input type="number" id="period-length" placeholder="e.g. 5" value="5" min="2" max="10">
+                </div>
+
+                <button class="calculate-btn" onclick="calculatePeriod()">Calculate</button>
+
+                <div class="result" id="result" style="display: none;">
+                    <h3>Your Cycle Information</h3>
+                    <div class="result-grid">
+                        <div class="result-card pink">
+                            <h4>Next Period Start</h4>
+                            <div class="value" id="next-period">-</div>
+                        </div>
+                        <div class="result-card pink">
+                            <h4>Next Period End</h4>
+                            <div class="value" id="next-period-end">-</div>
+                        </div>
+                        <div class="result-card purple">
+                            <h4>Ovulation Day</h4>
+                            <div class="value" id="ovulation-day">-</div>
+                        </div>
+                        <div class="result-card purple">
+                            <h4>Fertile Window</h4>
+                            <div class="value" id="fertile-window">-</div>
+                        </div>
+                        <div class="result-card blue">
+                            <h4>PMS Start (Est.)</h4>
+                            <div class="value" id="pms-start">-</div>
+                        </div>
+                        <div class="result-card blue">
+                            <h4>Cycle Day</h4>
+                            <div class="value" id="cycle-day">-</div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Important Notes</h4>
+                        <p>This calculator provides estimates based on the average cycle length you entered. Every woman's cycle is different. For family planning or health concerns, please consult a healthcare professional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-space">Advertisement Space - 300x250</div>
+    </main>
+
+    <script src="period.js"></script>
+</body>
+</html>
