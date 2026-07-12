@@ -334,3 +334,186 @@ footer {
         font-size: 1rem;
     }
 }
+
+/* Consent Banner */
+#consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    z-index: 10000;
+    padding: 1.5rem 2rem;
+    border-top: 3px solid #6366f1;
+}
+
+.consent-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.consent-text {
+    flex: 1;
+}
+
+.consent-text h3 {
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.consent-text p {
+    color: #4b5563;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+}
+
+.consent-buttons {
+    display: flex;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.consent-btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.consent-btn-accept {
+    background: #6366f1;
+    color: white;
+}
+
+.consent-btn-accept:hover {
+    background: #4f46e5;
+}
+
+.consent-btn-settings {
+    background: white;
+    color: #6366f1;
+    border: 1px solid #6366f1;
+}
+
+.consent-btn-settings:hover {
+    background: #f5f3ff;
+}
+
+.consent-btn-reject {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+.consent-btn-reject:hover {
+    background: #e5e7eb;
+}
+
+.consent-btn-save {
+    background: #6366f1;
+    color: white;
+}
+
+.consent-btn-save:hover {
+    background: #4f46e5;
+}
+
+/* Consent Settings Modal */
+#consent-settings {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.consent-settings-content {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.consent-settings-content h3 {
+    color: #1a1a2e;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.consent-option {
+    padding: 0.8rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+}
+
+.consent-option label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    cursor: pointer;
+}
+
+.consent-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #6366f1;
+}
+
+.consent-option span {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.consent-settings-buttons {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+    .consent-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .consent-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .consent-btn {
+        width: 100%;
+    }
+
+    .consent-settings-buttons {
+        flex-direction: column;
+    }
+
+    .consent-settings-buttons .consent-btn {
+        width: 100%;
+    }
+}
